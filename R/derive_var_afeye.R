@@ -21,6 +21,9 @@
 #' @details
 #' Affected Eye is derived in the occurrence dataset using laterality and Study
 #' Eye. This assumes Study Eye has already been added from ADSL.
+#' The values of `STUDYEYE`, `lat_var`, `loc_var`, and `loc_vals` are converted
+#' to uppercase for comparison. The recognized Study Eye and laterality values
+#' are `"LEFT"`, `"RIGHT"`, and `"BILATERAL"`.
 #'
 #' @author Lucy Palmen
 #'
@@ -64,27 +67,34 @@
 #'
 #' derive_var_afeye(adae2, loc_var = AELOC, lat_var = AELAT, loc_vals = c("EYES", "RETINA"))
 derive_var_afeye <- function(dataset, loc_var, lat_var, loc_vals = "EYE") {
-  seye_vals <- c("LEFT", "RIGHT", "BILATERAL")
-  lat_vals <- c("LEFT", "RIGHT", "BILATERAL")
-
   loc_var <- assert_symbol(enexpr(loc_var))
   lat_var <- assert_symbol(enexpr(lat_var))
 
-  assert_data_frame(dataset, required_vars = expr_c(
+  assert_data_frame(dataset, required_vars = c(
     loc_var, lat_var,
     exprs(STUDYEYE)
   ))
 
+  loc_name <- as_string(loc_var)
+  lat_name <- as_string(lat_var)
+  loc_vals <- toupper(loc_vals)
+
   dataset %>%
-    mutate(AFEYE = case_when(
-      toupper(STUDYEYE) %in% seye_vals & toupper(!!lat_var) == "BILATERAL" &
-        !!loc_var %in% loc_vals ~ "Both Eyes",
-      toupper(STUDYEYE) == "BILATERAL" & toupper(!!lat_var) %in% lat_vals &
-        !!loc_var %in% loc_vals ~ "Study Eye",
-      toupper(!!lat_var) == toupper(STUDYEYE) & toupper(STUDYEYE) %in% seye_vals &
-        toupper(!!lat_var) %in% lat_vals & !!loc_var %in% loc_vals ~ "Study Eye",
-      toupper(!!lat_var) != toupper(STUDYEYE) & toupper(STUDYEYE) %in% seye_vals &
-        toupper(!!lat_var) %in% lat_vals & !!loc_var %in% loc_vals ~ "Fellow Eye",
-      TRUE ~ NA_character_
-    ))
+    mutate(AFEYE = {
+      study_eye <- toupper(.data$STUDYEYE)
+      laterality <- toupper(.data[[lat_name]])
+      location <- toupper(.data[[loc_name]])
+      eye_vals <- c("LEFT", "RIGHT", "BILATERAL")
+      valid_study <- study_eye %in% eye_vals
+      valid_lat <- laterality %in% eye_vals
+      valid_loc <- location %in% !!loc_vals
+
+      case_when(
+        valid_study & laterality == "BILATERAL" & valid_loc ~ "Both Eyes",
+        study_eye == "BILATERAL" & valid_lat & valid_loc ~ "Study Eye",
+        laterality == study_eye & valid_study & valid_lat & valid_loc ~ "Study Eye",
+        laterality != study_eye & valid_study & valid_lat & valid_loc ~ "Fellow Eye",
+        TRUE ~ NA_character_
+      )
+    })
 }
