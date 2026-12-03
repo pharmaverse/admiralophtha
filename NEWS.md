@@ -15,6 +15,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
   `admiral::derive_vars_crit_flag()` - please see the [criterion flag section of the 
   ADBCVA vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags) 
   for more details. Each deprecation phase for this function will only last six months (i.e. one release cycle). (#282)
+  - updated `derive_var_afeye` and `derive_var_studyeye` functions to make use of  `admiral_df` class to all datasets produced by `{admiralophtha}` function. (#316)
 
   **Phase 4 (removed)**
   
@@ -23,7 +24,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 - Added new template `ADGA` to enhance `{admiralophtha}` to include geographic atrophy indication. (#298)
 - Updated typo in the `ADVFQ` template. (#298)
 - Replaced `derive_vars_merged()` with `derive_vars_merged_lookup()` when merging the parameter lookup table onto the ADaM dataset. (#311)
-
+- updated all templates to make use of  `admiral_df` class to all datasets produced by `{admiralophtha}` function. (#316)
   
 ## Updates to Documentation
 

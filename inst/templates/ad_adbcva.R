@@ -298,7 +298,21 @@ adbcva_adsl <- adbcva_aseq %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
-admiralophtha_adbcva <- adbcva_crtflag
+admiralophtha_adbcva <- adbcva_adsl
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_adbcva <- admiral_df(
+  admiralophtha_adbcva,
+  dataset_name = "ADBCVA",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN
+  )
+)
+
+summary(admiralophtha_adbcva, adsl = adsl)
 
 # Save output ----
 

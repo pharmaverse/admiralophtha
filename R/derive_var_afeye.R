@@ -86,5 +86,6 @@ derive_var_afeye <- function(dataset, loc_var, lat_var, loc_vals = "EYE") {
       toupper(!!lat_var) != toupper(STUDYEYE) & toupper(STUDYEYE) %in% seye_vals &
         !!lat_var %in% lat_vals & !!loc_var %in% loc_vals ~ "Fellow Eye",
       TRUE ~ NA_character_
-    ))
+    )) %>%
+    admiral_df(metadata_from = dataset)
 }

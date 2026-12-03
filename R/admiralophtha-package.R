@@ -25,6 +25,7 @@
 #' @importFrom lifecycle deprecate_warn deprecated deprecate_stop
 #' @importFrom admiral derive_vars_merged restrict_derivation params derive_param_computed
 #' @importFrom admiral derive_vars_cat get_admiral_option
+#' @importFrom admiral admiral_df
 #' @importFrom admiraldev assert_symbol assert_data_frame expect_dfs_equal assert_data_frame
 #' @importFrom admiraldev assert_character_vector assert_character_scalar assert_integer_scalar
 #' @importFrom admiraldev assert_numeric_vector assert_vars expr_c vars2chr deprecate_inform
