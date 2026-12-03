@@ -29,8 +29,9 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 ## Updates to Documentation
 
 - A new vignette "ADGA" was added to enhance `{admiralophtha}` to include the geographic atrophy indication. (#313)
-
 - Improved examples for `ETDRS`/`LogMAR` conversion functions. (#307)
+- updated all vignette to show the use of  `admiral_df` class to all datasets produced by `{admiralophtha}` function. (#316)
+  
 
 ## Various
 
