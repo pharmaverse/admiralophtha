@@ -31,7 +31,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 
 ## Various
 
-- `derive_var_afeye()` now compares study eye, laterality, and location values case-insensitively. (#318)
+- `derive_var_afeye()` now compares study eye, laterality, and location values case-insensitively. (#322)
 
 <details>
 <summary>Developer Notes</summary>
