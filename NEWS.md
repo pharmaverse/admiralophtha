@@ -30,6 +30,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 - A new vignette "ADGA" was added to enhance `{admiralophtha}` to include the geographic atrophy indication. (#313)
 
 - Improved examples for `ETDRS`/`LogMAR` conversion functions. (#307)
+- Added Boehringer Ingelheim in the licence. (#319)
 
 ## Various
 
