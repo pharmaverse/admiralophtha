@@ -52,10 +52,10 @@
 - Improved examples for `ETDRS`/`LogMAR` conversion functions.
   ([\#307](https://github.com/pharmaverse/admiralophtha/issues/307))
 
+### Various
+
 - Added Boehringer Ingelheim in the license.
   ([\#319](https://github.com/pharmaverse/admiralophtha/issues/319))
-
-### Various
 
 Developer Notes
 
