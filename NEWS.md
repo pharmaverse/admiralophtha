@@ -15,8 +15,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
   `admiral::derive_vars_crit_flag()` - please see the [criterion flag section of the 
   ADBCVA vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags) 
   for more details. Each deprecation phase for this function will only last six months (i.e. one release cycle). (#282)
-  - updated `derive_var_afeye` and `derive_var_studyeye` functions to make use of  `admiral_df` class to all datasets produced by `{admiralophtha}` function. (#316)
-
+  
   **Phase 4 (removed)**
   
 ## Updates to Templates
@@ -37,6 +36,9 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 
 <details>
 <summary>Developer Notes</summary>
+
+- The functions `derive_var_afeye` and `derive_var_studyeye` were updated to ensure they preserve the `admiral_df` class of the input dataset. (#316)
+
 </details>
 
 # admiralophtha 1.5.0
