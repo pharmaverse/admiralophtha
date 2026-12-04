@@ -249,6 +249,20 @@ adoe_adsl <- adoe_aseq %>%
 
 admiralophtha_adoe <- adoe_adsl
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_adoe <- admiral_df(
+  admiralophtha_adoe,
+  dataset_name = "ADOE",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN
+  )
+)
+
+summary(admiralophtha_adoe, adsl = adsl)
+
 # Save output ----
 
 dir <- tools::R_user_dir("admiralophtha_templates_data", which = "cache")

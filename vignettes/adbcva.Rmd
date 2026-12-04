@@ -307,6 +307,18 @@ dataset_vignette(
 )
 ```
 
+As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have BCVA data, and whether any subject is missing from ADSL.
+
+```{r eval=TRUE}
+adbcva <- admiral_df(
+  adbcva,
+  dataset_name = "ADBCVA",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN)
+)
+
+summary(adbcva, adsl = adsl)
+```
+
 ## Additional Notes
   
   * When interpreting endpoints such as *Loss of 5 letters or fewer relative to baseline*, it is implicitly assumed in this article that this also includes the case where letters are *gained*, so that the inequality reads `CHG >= -5`. If this is not the case, i.e. one wishes to exclude cases of letter gains, then the inequality of interest would instead be `-5 <= CHG <= -1`.

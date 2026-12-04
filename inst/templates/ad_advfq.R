@@ -472,6 +472,20 @@ advfq_adsl <- advfq_aseq %>%
 
 admiralophtha_advfq <- advfq_adsl
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_advfq <- admiral_df(
+  admiralophtha_advfq,
+  dataset_name = "ADVFQ",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM
+  )
+)
+
+summary(admiralophtha_advfq, adsl = adsl)
+
 # ---- Save output ----
 
 # Save output ----

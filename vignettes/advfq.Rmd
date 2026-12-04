@@ -611,6 +611,19 @@ dataset_vignette(
 )
 ```
 
+
+As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have VFQ-related records, and whether any subject is missing from ADSL.
+
+```{r eval=TRUE}
+advfq <- admiral_df(
+  advfq,
+  dataset_name = "ADOE",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM)
+)
+
+summary(advfq, adsl = adsl)
+```
+
 ## Further Derivations of Standard BDS Variables {#further}
 
 The user is invited to consult the article on [creating a BDS dataset from SDTM](https://pharmaverse.github.io/admiral/cran-release/articles/bds_finding.html) to learn how to add standard BDS variables to ADVFQ. 
