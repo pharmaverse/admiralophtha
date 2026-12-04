@@ -24,11 +24,6 @@
     for more details. Each deprecation phase for this function will only
     last six months (i.e. one release cycle).
     ([\#282](https://github.com/pharmaverse/admiralophtha/issues/282))
-  - updated `derive_var_afeye` and `derive_var_studyeye` functions to
-    make use of `admiral_df` class to all datasets produced by
-    [admiralophtha](https://pharmaverse.github.io/admiralophtha/)
-    function.
-    ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
 
   **Phase 4 (removed)**
 
@@ -68,6 +63,11 @@
 ### Various
 
 Developer Notes
+
+- The functions `derive_var_afeye` and `derive_var_studyeye` were
+  updated to ensure they preserve the `admiral_df` class of the input
+  dataset.
+  ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
 
 ## admiralophtha 1.5.0
 
