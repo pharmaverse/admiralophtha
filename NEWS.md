@@ -2,6 +2,8 @@
 
 ## Breaking Changes
 
+- `derive_var_afeye()` now compares study eye, laterality, and location values case-insensitively. (#322)
+
 - The following functions are entering the next phase of the [deprecation 
 process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation): 
 
@@ -32,8 +34,6 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 - Improved examples for `ETDRS`/`LogMAR` conversion functions. (#307)
 
 ## Various
-
-- `derive_var_afeye()` now compares study eye, laterality, and location values case-insensitively. (#322)
 
 <details>
 <summary>Developer Notes</summary>
