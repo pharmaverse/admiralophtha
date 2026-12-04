@@ -33,6 +33,7 @@ Other contributors:
 \itemize{
   \item F. Hoffmann-La Roche AG [copyright holder, funder]
   \item Novartis AG [copyright holder, funder]
+  \item Boehringer Ingelheim Pharma GmbH & Co. KG [copyright holder, funder]
 }
 
 }

@@ -69,6 +69,9 @@ authors:
   Novartis AG:
     html: "<a href='https://www.novartis.com/'><img src='man/figures/novartis_logo.png' height='20' alt='Novartis logo' /></a>"
     href: https://www.novartis.com/
+  Boehringer Ingelheim Pharma GmbH & Co. KG:
+    html: "<a href='https://www.boehringer-ingelheim.com/'><img src='man/figures/boehringer_logo.png' height='20' alt='Boehringer logo' /></a>"
+    href: https://www.boehringer-ingelheim.com/
   footer:
     roles: [aut]
     text: "Developed by F. Hoffmann-La Roche AG, Novartis AG,"
