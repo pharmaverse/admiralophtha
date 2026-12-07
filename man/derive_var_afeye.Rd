@@ -44,6 +44,9 @@ Derive Affected Eye (\code{AFEYE}) in occurrence datasets
 \details{
 Affected Eye is derived in the occurrence dataset using laterality and Study
 Eye. This assumes Study Eye has already been added from ADSL.
+The values of \code{STUDYEYE}, \code{lat_var}, \code{loc_var}, and \code{loc_vals} are converted
+to uppercase for comparison. The recognized Study Eye and laterality values
+are \code{"LEFT"}, \code{"RIGHT"}, and \code{"BILATERAL"}.
 }
 \examples{
 library(tibble)

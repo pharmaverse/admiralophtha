@@ -21,6 +21,9 @@
 #' @details
 #' Affected Eye is derived in the occurrence dataset using laterality and Study
 #' Eye. This assumes Study Eye has already been added from ADSL.
+#' The values of `STUDYEYE`, `lat_var`, `loc_var`, and `loc_vals` are converted
+#' to uppercase for comparison. The recognized Study Eye and laterality values
+#' are `"LEFT"`, `"RIGHT"`, and `"BILATERAL"`.
 #'
 #' @author Lucy Palmen
 #'
@@ -69,22 +72,35 @@ derive_var_afeye <- function(dataset, loc_var, lat_var, loc_vals = "EYE") {
 
   loc_var <- assert_symbol(enexpr(loc_var))
   lat_var <- assert_symbol(enexpr(lat_var))
+  assert_character_vector(loc_vals)
 
-  assert_data_frame(dataset, required_vars = expr_c(
+  assert_data_frame(dataset, required_vars = c(
     loc_var, lat_var,
     exprs(STUDYEYE)
   ))
 
+  loc_vals <- toupper(loc_vals)
+
+  tmp_studyeye <- admiraldev::get_new_tmp_var(dataset)
+  tmp_lat <- admiraldev::get_new_tmp_var(dataset)
+  tmp_loc <- admiraldev::get_new_tmp_var(dataset)
+
   dataset %>%
+    mutate(
+      !!tmp_studyeye := toupper(STUDYEYE),
+      !!tmp_lat := toupper(!!lat_var),
+      !!tmp_loc := toupper(!!loc_var)
+    ) %>%
     mutate(AFEYE = case_when(
-      toupper(STUDYEYE) %in% seye_vals & !!lat_var == "BILATERAL" &
-        !!loc_var %in% loc_vals ~ "Both Eyes",
-      toupper(STUDYEYE) == "BILATERAL" & !!lat_var %in% lat_vals &
-        !!loc_var %in% loc_vals ~ "Study Eye",
-      toupper(!!lat_var) == toupper(STUDYEYE) & toupper(STUDYEYE) %in% seye_vals &
-        !!lat_var %in% lat_vals & !!loc_var %in% loc_vals ~ "Study Eye",
-      toupper(!!lat_var) != toupper(STUDYEYE) & toupper(STUDYEYE) %in% seye_vals &
-        !!lat_var %in% lat_vals & !!loc_var %in% loc_vals ~ "Fellow Eye",
+      !!tmp_studyeye %in% seye_vals & !!tmp_lat == "BILATERAL" &
+        !!tmp_loc %in% loc_vals ~ "Both Eyes",
+      !!tmp_studyeye == "BILATERAL" & !!tmp_lat %in% lat_vals &
+        !!tmp_loc %in% loc_vals ~ "Study Eye",
+      !!tmp_lat == !!tmp_studyeye & !!tmp_studyeye %in% seye_vals &
+        !!tmp_lat %in% lat_vals & !!tmp_loc %in% loc_vals ~ "Study Eye",
+      !!tmp_lat != !!tmp_studyeye & !!tmp_studyeye %in% seye_vals &
+        !!tmp_lat %in% lat_vals & !!tmp_loc %in% loc_vals ~ "Fellow Eye",
       TRUE ~ NA_character_
-    ))
+    )) %>%
+    admiraldev::remove_tmp_vars()
 }
