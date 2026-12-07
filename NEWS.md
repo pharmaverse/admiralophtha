@@ -34,6 +34,8 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 
 ## Various
 
+- Added Boehringer Ingelheim in the license. (#319)
+
 <details>
 <summary>Developer Notes</summary>
 
