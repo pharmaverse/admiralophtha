@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <a class="navbar-brand me-2" href="../index.html">admiralophtha</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.5.0.9006</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.5.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -141,7 +141,10 @@ document.addEventListener("DOMContentLoaded", function () {
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Affected Eye is derived in the occurrence dataset using laterality and Study
-Eye. This assumes Study Eye has already been added from ADSL.</p>
+Eye. This assumes Study Eye has already been added from ADSL.
+The values of <code>STUDYEYE</code>, <code>lat_var</code>, <code>loc_var</code>, and <code>loc_vals</code> are converted
+to uppercase for comparison. The recognized Study Eye and laterality values
+are <code>"LEFT"</code>, <code>"RIGHT"</code>, and <code>"BILATERAL"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>

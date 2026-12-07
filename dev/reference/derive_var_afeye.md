@@ -65,7 +65,10 @@ The input occurrence dataset with Affected Eye (`AFEYE`) added.
 ## Details
 
 Affected Eye is derived in the occurrence dataset using laterality and
-Study Eye. This assumes Study Eye has already been added from ADSL.
+Study Eye. This assumes Study Eye has already been added from ADSL. The
+values of `STUDYEYE`, `lat_var`, `loc_var`, and `loc_vals` are converted
+to uppercase for comparison. The recognized Study Eye and laterality
+values are `"LEFT"`, `"RIGHT"`, and `"BILATERAL"`.
 
 ## Author
 

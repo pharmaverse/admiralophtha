@@ -4,6 +4,11 @@
 
 ### Breaking Changes
 
+- [`derive_var_afeye()`](https://pharmaverse.github.io/admiralophtha/dev/reference/derive_var_afeye.md)
+  now compares study eye, laterality, and location values
+  case-insensitively.
+  ([\#322](https://github.com/pharmaverse/admiralophtha/issues/322))
+
 - The following functions are entering the next phase of the
   [deprecation
   process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation):
