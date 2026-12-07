@@ -54,6 +54,9 @@
 
 ### Various
 
+- Added Boehringer Ingelheim in the license.
+  ([\#319](https://github.com/pharmaverse/admiralophtha/issues/319))
+
 Developer Notes
 
 ## admiralophtha 1.5.0
