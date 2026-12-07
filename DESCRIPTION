@@ -8,7 +8,8 @@ Authors@R: c(
     person("Yuki", "Matsunaga", , "yuki.matsunaga@novartis.com", role = "aut"),
     person("Pavankumar", "Bhagat", , "Pavankumar.Bhagat@boehringer-ingelheim.com", role = "aut"),
     person("F. Hoffmann-La Roche AG", role = c("cph", "fnd")),
-    person("Novartis AG", role = c("cph", "fnd"))
+    person("Novartis AG", role = c("cph", "fnd")),
+    person("Boehringer Ingelheim Pharma GmbH & Co. KG", role = c("cph", "fnd"))
   )
 Description: Aids the programming of Clinical Data Standards Interchange
     Consortium (CDISC) compliant Ophthalmology Analysis Data Model (ADaM)
@@ -59,7 +60,7 @@ Suggests:
 VignetteBuilder: 
     knitr
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
