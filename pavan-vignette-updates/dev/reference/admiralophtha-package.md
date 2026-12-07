@@ -38,3 +38,5 @@ Other contributors:
 - F. Hoffmann-La Roche AG \[copyright holder, funder\]
 
 - Novartis AG \[copyright holder, funder\]
+
+- Boehringer Ingelheim Pharma GmbH & Co. KG \[copyright holder, funder\]

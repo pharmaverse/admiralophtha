@@ -190,7 +190,7 @@ purpose be included on the same “printed page” as the copyright notice
 for easier identification within third-party archives.
 
 ``` R
-Copyright 2021 F. Hoffmann-La Roche AG and Novartis AG
+Copyright 2021 F. Hoffmann-La Roche AG, Novartis AG and Boehringer Ingelheim Pharma GmbH & Co. KG
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

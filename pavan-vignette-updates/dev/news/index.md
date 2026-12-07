@@ -62,6 +62,9 @@
 
 ### Various
 
+- Added Boehringer Ingelheim in the license.
+  ([\#319](https://github.com/pharmaverse/admiralophtha/issues/319))
+
 Developer Notes
 
 - The functions `derive_var_afeye` and `derive_var_studyeye` were
