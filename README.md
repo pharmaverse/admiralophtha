@@ -74,4 +74,4 @@ Along with the authors and contributors, thanks to the following people for
 their work on the package:
 
 Ritika Aggarwal, Jane Gao, William Holmes, Josie Jackson, Sonali Jain, Rachel Linacre, 
-Gordon Miller, Lucy Palmen, Aldrich Salva, Nandini R Thampi, Steven Ting.
+Gordon Miller, Lucy Palmen, Aldrich Salva, Chen-Yang Su, Nandini R Thampi, Steven Ting.
