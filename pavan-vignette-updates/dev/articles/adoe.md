@@ -39,6 +39,7 @@ library(stringr)
 - [Assigning `PARAM`/`PARAMCD` and `AVISIT/AVISITN`](#param_avisit)
 - [Creating IOP pre to post-dose difference derived
   parameter](#parameters)
+- [Checking the dataset against ADSL](#adsl)
 - [Further Derivations of Standard BDS Variables](#further)
 - [Example Script](#example)
 
@@ -127,7 +128,7 @@ adoe <- adoe %>%
 ### Assigning `PARAM`/`PARAMCD` and `AVISIT/AVISITN`
 
 Moving forwards, `PARAM` and `PARAMCD` can be assigned using
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_merged_lookup.html)
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged_lookup.html)
 from [admiral](https://pharmaverse.github.io/admiral/) and the lookup
 table `param_lookup` generated above. `AVISIT`, `AVISITN` and related
 timepoint variables can also be derived soon after, though their
@@ -172,10 +173,10 @@ adoe <- adoe %>%
 Two derived parameters of interest are the difference between pre and
 post-dose IOP in each eye at each visit. These records can be added with
 two calls to
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html).
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html).
 Since the calls are very similar, they can be executed in one code block
 using
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/call_derivation.html) -
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/call_derivation.html) -
 please see the [Higher Order Functions
 vignette](https://pharmaverse.github.io/admiral/cran-release/articles/higher_order.html)
 for more details.
@@ -233,7 +234,7 @@ adoe <- adoe %>%
 ```
 
 Note that within the call to
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html),
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html),
 the `parameters` argument has been used to pass an expression that
 uniquely identifies which records are the pre-dose IOP and which are the
 post-dose IOP using the timepoint variable `OETPT`, because all IOP
@@ -245,14 +246,14 @@ Additionally, it should be noted that for the `SIOPCHG` and `FIOPCHG`
 derived parameters, it is generally recommended not to populate `BASE`,
 `CHG` and `PCHG` as they are difficult/confusing to interpret. This can
 be simply achieved in one step, as the derivation of
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_base.html)
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_base.html)
 can be placed inside of
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
 with a filter added to exclude these parameters. Then, `BASE` will be
 set to `NA` for `SIOPCHG` and `FIOPCHG`, so later calls to
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_chg.html)
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_chg.html)
 and
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_pchg.html)
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_pchg.html)
 do not need any changes.
 
 ``` r
@@ -269,9 +270,11 @@ adoe <- adoe %>%
   )
 ```
 
+### Checking the dataset against ADSL
+
 As the dataset is now nearly complete, this is a good point to check it
 against ADSL. Tagging it with its name and key variables using
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/admiral_df.html)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/cran-release/reference/admiral_df.html)
 lets [`summary()`](https://rdrr.io/r/base/summary.html) also check that
 there is one record per key, and passing `adsl` shows how many subjects
 of the safety population have Ophthalmology Exam Analysis data, and
@@ -287,7 +290,7 @@ adoe <- admiral_df(
 summary(adoe, adsl = adsl)
 #> ── ADOE: BDS summary ───────────────────────────────────────────────────────────
 #> Subjects (USUBJID): 306
-#> Observations: 19136 | Variables: 47
+#> Observations: 19136 | Variables: 50
 #> ✔ Structure: one record per STUDYID, USUBJID, PARAMCD, AVISIT, ADT, VISITNUM,
 #>   ATPTN
 #> 8 numeric parameters (AVAL):

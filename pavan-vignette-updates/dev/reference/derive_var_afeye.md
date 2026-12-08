@@ -65,7 +65,10 @@ The input occurrence dataset with Affected Eye (`AFEYE`) added.
 ## Details
 
 Affected Eye is derived in the occurrence dataset using laterality and
-Study Eye. This assumes Study Eye has already been added from ADSL.
+Study Eye. This assumes Study Eye has already been added from ADSL. The
+values of `STUDYEYE`, `lat_var`, `loc_var`, and `loc_vals` are converted
+to uppercase for comparison. The recognized Study Eye and laterality
+values are `"LEFT"`, `"RIGHT"`, and `"BILATERAL"`.
 
 ## Author
 
@@ -100,26 +103,26 @@ adae1 <- tribble(
 
 derive_var_afeye(adae1, loc_var = AELOC, lat_var = AELAT)
 #> # An admiral dataset
-#> # A tibble: 17 × 6
-#>    STUDYID USUBJID STUDYEYE    AELOC      AELAT       AFEYE     
-#>    <chr>   <chr>   <chr>       <chr>      <chr>       <chr>     
-#>  1 XXX001  P01     "RIGHT"     "EYE"      "RIGHT"     Study Eye 
-#>  2 XXX001  P01     "RIGHT"     "EYE"      "LEFT"      Fellow Eye
-#>  3 XXX001  P01     "RIGHT"     "EYE"      ""          NA        
-#>  4 XXX001  P01     "RIGHT"     ""         "RIGHT"     NA        
-#>  5 XXX001  P02     "LEFT"      ""         ""          NA        
-#>  6 XXX001  P02     "LEFT"      "EYE"      "LEFT"      Study Eye 
-#>  7 XXX001  P04     "BILATERAL" "EYE"      "RIGHT"     Study Eye 
-#>  8 XXX001  P05     "RIGHT"     "EYE"      "RIGHT"     Study Eye 
-#>  9 XXX001  P05     "RIGHT"     "EYE"      "BILATERAL" Both Eyes 
-#> 10 XXX001  P06     "BILATERAL" ""         ""          NA        
-#> 11 XXX001  P06     "BILATERAL" ""         "RIGHT"     NA        
-#> 12 XXX001  P07     "BILATERAL" "EYE"      "BILATERAL" Both Eyes 
-#> 13 XXX001  P08     ""          "EYE"      "BILATERAL" NA        
-#> 14 XXX001  P09     "NONSENSE"  "EYE"      "BILATERAL" NA        
-#> 15 XXX001  P09     "BILATERAL" "EYE"      "NONSENSE"  NA        
-#> 16 XXX001  P09     "BILATERAL" "NONSENSE" "BILATERAL" NA        
-#> 17 XXX001  P10     "RIGHT"     "EYE"      "BOTH"      NA        
+#> # A tibble: 17 × 9
+#>    STUDYID USUBJID STUDYEYE    AELOC   AELAT tmp_var_1 tmp_var_2 tmp_var_3 AFEYE
+#>    <chr>   <chr>   <chr>       <chr>   <chr> <chr>     <chr>     <chr>     <chr>
+#>  1 XXX001  P01     "RIGHT"     "EYE"   "RIG… "RIGHT"   "RIGHT"   "EYE"     Stud…
+#>  2 XXX001  P01     "RIGHT"     "EYE"   "LEF… "RIGHT"   "LEFT"    "EYE"     Fell…
+#>  3 XXX001  P01     "RIGHT"     "EYE"   ""    "RIGHT"   ""        "EYE"     NA   
+#>  4 XXX001  P01     "RIGHT"     ""      "RIG… "RIGHT"   "RIGHT"   ""        NA   
+#>  5 XXX001  P02     "LEFT"      ""      ""    "LEFT"    ""        ""        NA   
+#>  6 XXX001  P02     "LEFT"      "EYE"   "LEF… "LEFT"    "LEFT"    "EYE"     Stud…
+#>  7 XXX001  P04     "BILATERAL" "EYE"   "RIG… "BILATER… "RIGHT"   "EYE"     Stud…
+#>  8 XXX001  P05     "RIGHT"     "EYE"   "RIG… "RIGHT"   "RIGHT"   "EYE"     Stud…
+#>  9 XXX001  P05     "RIGHT"     "EYE"   "BIL… "RIGHT"   "BILATER… "EYE"     Both…
+#> 10 XXX001  P06     "BILATERAL" ""      ""    "BILATER… ""        ""        NA   
+#> 11 XXX001  P06     "BILATERAL" ""      "RIG… "BILATER… "RIGHT"   ""        NA   
+#> 12 XXX001  P07     "BILATERAL" "EYE"   "BIL… "BILATER… "BILATER… "EYE"     Both…
+#> 13 XXX001  P08     ""          "EYE"   "BIL… ""        "BILATER… "EYE"     NA   
+#> 14 XXX001  P09     "NONSENSE"  "EYE"   "BIL… "NONSENS… "BILATER… "EYE"     NA   
+#> 15 XXX001  P09     "BILATERAL" "EYE"   "NON… "BILATER… "NONSENS… "EYE"     NA   
+#> 16 XXX001  P09     "BILATERAL" "NONSE… "BIL… "BILATER… "BILATER… "NONSENS… NA   
+#> 17 XXX001  P10     "RIGHT"     "EYE"   "BOT… "RIGHT"   "BOTH"    "EYE"     NA   
 
 adae2 <- tribble(
   ~STUDYID, ~USUBJID, ~STUDYEYE, ~AELOC, ~AELAT,
@@ -130,10 +133,10 @@ adae2 <- tribble(
 
 derive_var_afeye(adae2, loc_var = AELOC, lat_var = AELAT, loc_vals = c("EYES", "RETINA"))
 #> # An admiral dataset (class: ADSL (inferred))
-#> # A tibble: 3 × 6
-#>   STUDYID USUBJID STUDYEYE AELOC    AELAT   AFEYE     
-#>   <chr>   <chr>   <chr>    <chr>    <chr>   <chr>     
-#> 1 XXX001  P01     RIGHT    "EYES"   "RIGHT" Study Eye 
-#> 2 XXX001  P02     RIGHT    "RETINA" "LEFT"  Fellow Eye
-#> 3 XXX001  P03     LEFT     ""       ""      NA        
+#> # A tibble: 3 × 9
+#>   STUDYID USUBJID STUDYEYE AELOC    AELAT   tmp_var_1 tmp_var_2 tmp_var_3 AFEYE 
+#>   <chr>   <chr>   <chr>    <chr>    <chr>   <chr>     <chr>     <chr>     <chr> 
+#> 1 XXX001  P01     RIGHT    "EYES"   "RIGHT" RIGHT     "RIGHT"   "EYES"    Study…
+#> 2 XXX001  P02     RIGHT    "RETINA" "LEFT"  RIGHT     "LEFT"    "RETINA"  Fello…
+#> 3 XXX001  P03     LEFT     ""       ""      LEFT      ""        ""        NA    
 ```

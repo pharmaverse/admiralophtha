@@ -67,6 +67,7 @@ library(stringr)
   parameter](#sqrt)
 - [Assigning `AVISIT/AVISITN`](#avisit)
 - [Deriving Worst Post-Baseline Assessment Flag](#wors01fl)
+- [Checking the dataset against ADSL](#adsl)
 - [Further Derivations of Standard BDS Variables](#further)
 - [Example Script](#example)
 
@@ -171,7 +172,7 @@ adga <- adga %>%
 ### Creating Square Root Transformed GA Area measured by FAF derived parameter
 
 Next, `PARAM`, `PARAMCD`, and `PARAMN` are assigned using
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_merged_lookup.html)
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged_lookup.html)
 from [admiral](https://pharmaverse.github.io/admiral/) together with the
 lookup table `param_lookup` generated above. Using a lookup table
 separates study-specific parameter metadata from the derivation code and
@@ -190,9 +191,9 @@ often included in ADGA representing the square root of the measured
 lesion area.
 
 These derived parameters can be created using a single call to
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/call_derivation.html)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/call_derivation.html)
 with
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html).
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html).
 Using a single call is more efficient because the same grouping
 variables and source data are used for both study-eye and fellow-eye
 derivations. The parameter specifications differ only in the source
@@ -267,7 +268,7 @@ adga <- adga %>%
 ```
 
 Importantly, the above calls to
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html)
 list the SDTM variables `VISIT`, `VISITNUM`, `OEDY` and `OEDTC` as
 `by_vars` for the function. This is because they will be necessary to
 derive ADaM variables such as `AVISIT` and `ADY` in successive steps.
@@ -305,7 +306,7 @@ For some analyses, it may be useful to identify the worst observed
 lesion size for each parameter across baseline and post-baseline
 assessments. The ADaM variable `WORS01FL` can be used for this purpose.
 In the example below,
-[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_extreme_flag.html)
+[`derive_var_extreme_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_extreme_flag.html)
 is used to flag the record with the highest observed value (`AVAL`)
 within each subject, parameter, and timepoint combination (`PARAMCD`,
 `ATPT`). Since disease progression in geographic atrophy is reflected by
@@ -356,15 +357,15 @@ However, baseline character values may still be clinically informative.
 For this reason, `BASEC` can be derived from `AVALC` for `SGAFOCAL` and
 `FGAFOCAL`, alongside the area-based FAF parameters. This can be
 achieved by using
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
 to selectively apply
-[`derive_var_base()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_base.html)
+[`derive_var_base()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_base.html)
 based on parameter type. In the example below, `BASE` is derived only
 for parameters where numeric change-from-baseline analyses are
 appropriate, while `SGAFOCAL` and `FGAFOCAL` are excluded. Since `BASE`
 remains missing for `SGAFOCAL` and `FGAFOCAL`, subsequent calls to
-[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_chg.html)
-[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_var_pchg.html)
+[`derive_var_chg()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_chg.html)
+[`derive_var_pchg()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_var_pchg.html)
 will automatically leave `CHG` and `PCHG` missing for these parameters.
 
 ``` r
@@ -391,9 +392,11 @@ adga <- adga %>%
   )
 ```
 
+### Checking the dataset against ADSL
+
 As the dataset is now nearly complete, this is a good point to check it
 against ADSL. Tagging it with its name and key variables using
-[`admiral_df()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/admiral_df.html)
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/cran-release/reference/admiral_df.html)
 lets [`summary()`](https://rdrr.io/r/base/summary.html) also check that
 there is one record per key, and passing `adsl` shows how many subjects
 of the safety population have geographical atrophy data, and whether any
@@ -409,7 +412,7 @@ adga <- admiral_df(
 summary(adga, adsl = adsl)
 #> ── ADGA: BDS summary ───────────────────────────────────────────────────────────
 #> Subjects (USUBJID): 306
-#> Observations: 11508 | Variables: 48
+#> Observations: 11508 | Variables: 51
 #> ✔ Structure: one record per STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM
 #> 6 numeric parameters (AVAL):
 #>   PARAMCD   records  subjects  visits  missing       min  median    max

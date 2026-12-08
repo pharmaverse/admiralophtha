@@ -11,7 +11,7 @@ template without visiting the
 repository.
 
 As a reminder, you can create a starter script from a template using
-[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/use_ad_template.html),
+[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/cran-release/reference/use_ad_template.html),
 e.g.,
 
 ``` r
