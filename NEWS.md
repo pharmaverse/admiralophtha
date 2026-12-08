@@ -23,23 +23,22 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 - Added new template `ADGA` to enhance `{admiralophtha}` to include geographic atrophy indication. (#298)
 - Updated typo in the `ADVFQ` template. (#298)
 - Replaced `derive_vars_merged()` with `derive_vars_merged_lookup()` when merging the parameter lookup table onto the ADaM dataset. (#311)
-- updated all templates to make use of  `admiral_df` class to all datasets produced by `{admiralophtha}` function. (#316)
+- Updated all templates to add a section where the dataset is summarized using the new `admiral_df` class functionality. (#316)
   
 ## Updates to Documentation
 
 - A new vignette "ADGA" was added to enhance `{admiralophtha}` to include the geographic atrophy indication. (#313)
 - Improved examples for `ETDRS`/`LogMAR` conversion functions. (#307)
-- updated all vignettes to show the use of  `admiral_df` class produced by `{admiralophtha}` function. (#316)
+- Updated all vignettes to make use of the new summary method for `admiral_df` datasets where appropriate. (#316)
   
-
 ## Various
 
-- Added Boehringer Ingelheim in the license. (#319)
+- Added Boehringer Ingelheim to the package license. (#319)
 
 <details>
 <summary>Developer Notes</summary>
 
-- The functions `derive_var_afeye` and `derive_var_studyeye` were updated to ensure they preserve the `admiral_df` class of the input dataset. (#316)
+- The functions `derive_var_afeye()` and `derive_var_studyeye()` were updated to ensure they preserve the `admiral_df` class of the input dataset. (#316)
 
 </details>
 

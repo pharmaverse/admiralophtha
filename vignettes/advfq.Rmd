@@ -55,6 +55,7 @@ library(stringr)
 * [Initial Set Up and Mapping the Raw Records](#mapping_raw)
 * [Deriving the Transformed Parameters](#deriving_transformed) 
 * [Deriving the Composite Parameters](#deriving_composite)
+* [Checking the dataset against ADSL](#adsl)
 * [Further Derivations of Standard BDS Variables](#further)
 * [Example Script](#example) 
 
@@ -611,6 +612,7 @@ dataset_vignette(
 )
 ```
 
+## Checking the dataset against ADSL {#adsl}
 
 As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have VFQ-related records, and whether any subject is missing from ADSL.
 

@@ -63,6 +63,7 @@ library(stringr)
 - [Creating Square Root Transformed GA Area measured by FAF derived parameter](#sqrt)
 - [Assigning `AVISIT/AVISITN`](#avisit)
 - [Deriving Worst Post-Baseline Assessment Flag](#wors01fl)
+- [Checking the dataset against ADSL](#adsl)
 - [Further Derivations of Standard BDS Variables](#further)
 - [Example Script](#example)
 
@@ -328,6 +329,8 @@ dataset_vignette(
     select(USUBJID, PARAMCD, AVISIT, BASE, BASEC)
 )
 ```
+
+## Checking the dataset against ADSL {#adsl}
 
 As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have geographical atrophy data, and whether any subject is missing from ADSL.
 

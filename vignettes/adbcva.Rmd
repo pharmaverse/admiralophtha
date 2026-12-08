@@ -46,6 +46,7 @@ library(admiralophtha)
 * [Further Derivations of Standard BDS Variables](#further)
 * [Deriving Analysis Value Categories for Snellen Scores](#avalcats)
 * [Deriving Criterion Flags for BCVA Change](#critflags)
+* [Checking the dataset against ADSL](#adsl)
 * [Additional Notes](#notes)
 * [Example Script](#example)
 
@@ -306,6 +307,8 @@ dataset_vignette(
     select(USUBJID, PARAMCD, AVAL, CHG, starts_with("CRIT"))
 )
 ```
+
+## Checking the dataset against ADSL {#adsl}
 
 As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have BCVA data, and whether any subject is missing from ADSL.
 

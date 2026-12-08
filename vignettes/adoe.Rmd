@@ -45,6 +45,7 @@ library(stringr)
 * [Initial Set Up of ADOE ](#setup)
 * [Assigning `PARAM`/`PARAMCD` and `AVISIT/AVISITN`](#param_avisit)
 * [Creating IOP pre to post-dose difference derived parameter](#parameters)
+* [Checking the dataset against ADSL](#adsl)
 * [Further Derivations of Standard BDS Variables](#further)
 * [Example Script](#example)
 
@@ -227,6 +228,8 @@ adoe <- adoe %>%
     filter = !PARAMCD %in% c("SIOPCHG", "FIOPCHG")
   )
 ```
+
+## Checking the dataset against ADSL {#adsl}
 
 As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have Ophthalmology Exam Analysis data, and whether any subject is missing from ADSL.
 
