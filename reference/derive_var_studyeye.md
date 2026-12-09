@@ -86,6 +86,7 @@ sc <- tribble(
 )
 
 derive_var_studyeye(adsl, sc)
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 5 × 3
 #>   STUDYID USUBJID STUDYEYE   
 #>   <chr>   <chr>   <chr>      

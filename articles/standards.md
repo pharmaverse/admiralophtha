@@ -34,6 +34,7 @@ suggests the following partition:
   required should have their own ADaM dataset (e.g. for intraocular
   pressure data, ADIOP).
 - ADVFQ for Visual Functioning Questionnaire data.
+- ADGA for geographic atrophy data.
 
 Subdividing the ADaM datasets in a study as above will ensure that
 wherever custom efficacy programming is required, this will
@@ -67,7 +68,7 @@ renders the dataset confusing to scrutinise.
 
 For BCVA change endpoints,
 [admiral](https://pharmaverse.github.io/admiral/) provides the function
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html)
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html)
 to add them en masse.
 
 ### Affected Eye Derivation

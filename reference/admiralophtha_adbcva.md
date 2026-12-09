@@ -22,5 +22,6 @@ template](https://github.com/pharmaverse/admiralophtha/blob/main/inst/templates/
 ## See also
 
 Other datasets:
+[`admiralophtha_adga`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_adga.md),
 [`admiralophtha_adoe`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_adoe.md),
 [`admiralophtha_advfq`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_advfq.md)

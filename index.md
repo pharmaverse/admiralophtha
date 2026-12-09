@@ -62,10 +62,10 @@ developer community:
 
 ## Release Schedule
 
-| Month / Year  | Package Version                                                        |
-|---------------|------------------------------------------------------------------------|
-| ~January 2027 | [admiralophtha](https://pharmaverse.github.io/admiralophtha/) v. 1.6.0 |
-| ~June 2027    | [admiralophtha](https://pharmaverse.github.io/admiralophtha/) v. 1.7.0 |
+| Month / Year | Package Version |
+|----|----|
+| ~June 2027 | [admiralophtha](https://pharmaverse.github.io/admiralophtha/) v. 1.7.0 |
+| ~January 2028 | [admiralophtha](https://pharmaverse.github.io/admiralophtha/) v. 1.8.0 |
 
 # Acknowledgments
 
@@ -73,5 +73,5 @@ Along with the authors and contributors, thanks to the following people
 for their work on the package:
 
 Ritika Aggarwal, Jane Gao, William Holmes, Josie Jackson, Sonali Jain,
-Rachel Linacre, Gordon Miller, Lucy Palmen, Aldrich Salva, Nandini R
-Thampi, Steven Ting.
+Rachel Linacre, Gordon Miller, Lucy Palmen, Aldrich Salva, Chen-Yang Su,
+Nandini R Thampi, Steven Ting.

@@ -1,5 +1,88 @@
 # Changelog
 
+## admiralophtha 1.6.0
+
+### Breaking Changes
+
+- [`derive_var_afeye()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_afeye.md)
+  now compares study eye, laterality, and location values
+  case-insensitively.
+  ([\#322](https://github.com/pharmaverse/admiralophtha/issues/322))
+
+- The following functions are entering the next phase of the
+  [deprecation
+  process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation):
+
+  **Phase 1 (message)**
+
+  **Phase 2 (warning)**
+
+  **Phase 3 (error)**
+
+  - [`derive_var_bcvacritxfl()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_bcvacritxfl.md)
+    and its internal utility function
+    [`derive_var_bcvacritxfl_util()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_bcvacritxfl_util.md).
+    Users are invited to use
+    [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html) -
+    please see the [criterion flag section of the ADBCVA
+    vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags)
+    for more details. Each deprecation phase for this function will only
+    last six months (i.e. one release cycle).
+    ([\#282](https://github.com/pharmaverse/admiralophtha/issues/282))
+
+  **Phase 4 (removed)**
+
+### Updates to Templates
+
+- Added new template `ADGA` to enhance
+  [admiralophtha](https://pharmaverse.github.io/admiralophtha/) to
+  include geographic atrophy indication.
+  ([\#298](https://github.com/pharmaverse/admiralophtha/issues/298))
+- Updated typo in the `ADVFQ` template.
+  ([\#298](https://github.com/pharmaverse/admiralophtha/issues/298))
+- Replaced
+  [`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged.html)
+  with
+  [`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged_lookup.html)
+  when merging the parameter lookup table onto the ADaM dataset.
+  ([\#311](https://github.com/pharmaverse/admiralophtha/issues/311))
+- Updated all templates to add a section where the dataset is summarized
+  using the new `admiral_df` class functionality.
+  ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
+
+### Updates to Documentation
+
+- A new vignette “ADGA” was added to enhance
+  [admiralophtha](https://pharmaverse.github.io/admiralophtha/) to
+  include the geographic atrophy indication.
+  ([\#313](https://github.com/pharmaverse/admiralophtha/issues/313))
+- Improved examples for `ETDRS`/`LogMAR` conversion functions.
+  ([\#307](https://github.com/pharmaverse/admiralophtha/issues/307))
+- Updated all vignettes to make use of the new summary method for
+  `admiral_df` datasets where appropriate.
+  ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
+
+### Various
+
+- Added Boehringer Ingelheim to the package license.
+  ([\#319](https://github.com/pharmaverse/admiralophtha/issues/319))
+
+Developer Notes
+
+- The functions
+  [`derive_var_afeye()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_afeye.md)
+  and
+  [`derive_var_studyeye()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_studyeye.md)
+  were updated to ensure they preserve the `admiral_df` class of the
+  input dataset.
+  ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
+- The set of functions imported by
+  [admiralophtha](https://pharmaverse.github.io/admiralophtha/) was
+  slimmed down by removing unneeded imports.
+  ([\#323](https://github.com/pharmaverse/admiralophtha/issues/323))
+- Updated to [roxygen2](https://roxygen2.r-lib.org/) 8.1.2.
+  ([\#312](https://github.com/pharmaverse/admiralophtha/issues/312))
+
 ## admiralophtha 1.5.0
 
 ### Breaking Changes
@@ -16,7 +99,7 @@
     and its internal utility function
     [`derive_var_bcvacritxfl_util()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_bcvacritxfl_util.md).
     Users are invited to use
-    [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html) -
+    [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html) -
     please see the [criterion flag section of the ADBCVA
     vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags)
     for more details. Each deprecation phase for this function will only
@@ -76,7 +159,7 @@ Developer Notes
     and its internal utility function
     [`derive_var_bcvacritxfl_util()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_bcvacritxfl_util.md).
     Users are invited to use
-    [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html) -
+    [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html) -
     please see the [criterion flag section of the ADBCVA
     vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags)
     for more details. Each deprecation phase for this function will only
@@ -136,7 +219,7 @@ Developer Notes
 
 - Improved model derivation of criterion flag/variable pairs in `ADBCVA`
   template by showcasing use of
-  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
   in combination with `call-derivation()`.
   ([\#267](https://github.com/pharmaverse/admiralophtha/issues/267))
 
@@ -144,7 +227,7 @@ Developer Notes
 
 - Improved model derivation of criterion flag/variable pairs in `ADBCVA`
   vignette by showcasing use of
-  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
   in combination with `call-derivation()`.
   ([\#267](https://github.com/pharmaverse/admiralophtha/issues/267))
 
@@ -168,27 +251,27 @@ Developer Notes
 ### Updates to Templates
 
 - Replaced the function `derive_var_bcvacrtixfl()` with the new function
-  [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html)
+  [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html)
   for the derivation of `SBCVA` and `FBCVA` criterion flags in ADBCVA
   template. The function `derive_var_bcvacrtixfl()` is now superseded.
   ([\#247](https://github.com/pharmaverse/admiralophtha/issues/247))
 
 - Within the ADBCVA template, updated `AVALCA1N` and `AVALCAT1`
   derivations to use new function
-  [`admiral::derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_cat.html).
+  [`admiral::derive_vars_cat()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_cat.html).
   ([\#244](https://github.com/pharmaverse/admiralophtha/issues/244))
 
 ### Updates to Documentation
 
 - Replaced the function `derive_var_bcvacrtixfl()` with the new function
-  [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html)
+  [`admiral::derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html)
   for the derivation of `SBCVA` and `FBCVA` criterion flags in ADBCVA
   vignette. The function `derive_var_bcvacrtixfl()` is now superseded.
   ([\#247](https://github.com/pharmaverse/admiralophtha/issues/247))
 
 - Within the ADBCVA vignette, updated `AVALCA1N` and `AVALCAT1`
   derivations to use new function
-  [`admiral::derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_cat.html).
+  [`admiral::derive_vars_cat()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_cat.html).
   ([\#244](https://github.com/pharmaverse/admiralophtha/issues/244))
 
 ### Updates to Functions
@@ -230,7 +313,7 @@ Developer Notes
 ### Updates to Templates
 
 - Removed `analysis_value` argument in the calls to
-  [`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html)
+  [`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html)
   in ADBCVA template in line with the deprecation of this argument in
   the new version of [admiral](https://pharmaverse.github.io/admiral/).
   Variable values for parameters of interest are now all populated
@@ -238,7 +321,7 @@ Developer Notes
   ([\#207](https://github.com/pharmaverse/admiralophtha/issues/207))
 
 - Modified calls to
-  [`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_summary_records.html)
+  [`derive_summary_records()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_summary_records.html)
   in ADVFQ template in line with the updates to this function in the new
   version of the [admiral](https://pharmaverse.github.io/admiral/)
   package. The `filter` argument is now renamed to `filter_add`, the
@@ -254,7 +337,7 @@ Developer Notes
   ([\#203](https://github.com/pharmaverse/admiralophtha/issues/203))
 
 - Removed `analysis_value` argument in the calls to
-  [`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html)
+  [`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html)
   in ADBCVA vignette in line with the deprecation of this argument in
   the new version of [admiral](https://pharmaverse.github.io/admiral/).
   Variable values for parameters of interest are now all populated
@@ -262,7 +345,7 @@ Developer Notes
   ([\#207](https://github.com/pharmaverse/admiralophtha/issues/207))
 
 - Modified calls to
-  [`derive_summary_records()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_summary_records.html)
+  [`derive_summary_records()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_summary_records.html)
   in ADVFQ vignette in line with the updates to this function in the new
   version of the [admiral](https://pharmaverse.github.io/admiral/)
   package. The `filter` argument is now renamed to `filter_add`, the
@@ -301,7 +384,7 @@ Developer Notes
   so that criterion flags can be derived with respect to any variable.
   Also removed arguments `paramcds` and `basetype` as their function can
   be achieved using
-  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
   from [admiral](https://pharmaverse.github.io/admiral/). This also
   required renaming of argument `dataset_adbcva` to `dataset`.
   ([\#119](https://github.com/pharmaverse/admiralophtha/issues/119))
@@ -312,7 +395,7 @@ Developer Notes
 ### Updates to Templates
 
 - Updated ADBCVA template’s calls to use
-  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+  [`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
   in calls to
   [`derive_var_bcvacritxfl()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_bcvacritxfl.md)
   and also to showcase use of `crit_var` argument of
@@ -325,7 +408,7 @@ Developer Notes
   ([\#184](https://github.com/pharmaverse/admiralophtha/issues/184))
 
 - Switched out `derive_var_merged_cat()` for
-  [`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_merged.html)
+  [`derive_vars_merged()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged.html)
   in the function
   [`derive_var_studyeye()`](https://pharmaverse.github.io/admiralophtha/reference/derive_var_studyeye.md)
   due to deprecation of the former in favor of the latter in

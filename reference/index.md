@@ -37,11 +37,13 @@ Derivation Functions helpful for building the Ophtha datasets
 ## Example Datasets
 
 You can run
-[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/use_ad_template.html)
+[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/cran-release/reference/use_ad_template.html)
 to produce additional datasets
 
 - [`admiralophtha_adbcva`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_adbcva.md)
   : Best Corrected Visual Acuity Analysis Dataset
+- [`admiralophtha_adga`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_adga.md)
+  : Geographic Atrophy Analysis Dataset
 - [`admiralophtha_adoe`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_adoe.md)
   : Ophthalmology Exam Analysis Dataset
 - [`admiralophtha_advfq`](https://pharmaverse.github.io/admiralophtha/reference/admiralophtha_advfq.md)

@@ -65,7 +65,10 @@ The input occurrence dataset with Affected Eye (`AFEYE`) added.
 ## Details
 
 Affected Eye is derived in the occurrence dataset using laterality and
-Study Eye. This assumes Study Eye has already been added from ADSL.
+Study Eye. This assumes Study Eye has already been added from ADSL. The
+values of `STUDYEYE`, `lat_var`, `loc_var`, and `loc_vals` are converted
+to uppercase for comparison. The recognized Study Eye and laterality
+values are `"LEFT"`, `"RIGHT"`, and `"BILATERAL"`.
 
 ## Author
 
@@ -99,6 +102,7 @@ adae1 <- tribble(
 )
 
 derive_var_afeye(adae1, loc_var = AELOC, lat_var = AELAT)
+#> # An admiral dataset
 #> # A tibble: 17 × 6
 #>    STUDYID USUBJID STUDYEYE    AELOC      AELAT       AFEYE     
 #>    <chr>   <chr>   <chr>       <chr>      <chr>       <chr>     
@@ -128,6 +132,7 @@ adae2 <- tribble(
 )
 
 derive_var_afeye(adae2, loc_var = AELOC, lat_var = AELAT, loc_vals = c("EYES", "RETINA"))
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 3 × 6
 #>   STUDYID USUBJID STUDYEYE AELOC    AELAT   AFEYE     
 #>   <chr>   <chr>   <chr>    <chr>    <chr>   <chr>     
