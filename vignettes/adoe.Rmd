@@ -45,6 +45,7 @@ library(stringr)
 * [Initial Set Up of ADOE ](#setup)
 * [Assigning `PARAM`/`PARAMCD` and `AVISIT/AVISITN`](#param_avisit)
 * [Creating IOP pre to post-dose difference derived parameter](#parameters)
+* [Checking the dataset against ADSL](#adsl)
 * [Further Derivations of Standard BDS Variables](#further)
 * [Example Script](#example)
 
@@ -124,6 +125,13 @@ adoe <- adoe %>%
     new_vars = exprs(PARAM, PARAMCD),
     by_vars = exprs(OETESTCD, AFEYE)
   ) %>%
+  # Calculate ADT, ADY
+  derive_vars_dt(
+    new_vars_prefix = "A",
+    dtc = OEDTC,
+    flag_imputation = "none"
+  ) %>%
+  derive_vars_dy(reference_date = TRTSDT, source_vars = exprs(ADT)) %>%
   # Derive visit, baseline flag info and BASETYPE
   mutate(
     ATPTN = OETPTNUM,
@@ -134,9 +142,7 @@ adoe <- adoe %>%
       TRUE ~ NA_character_
     ),
     AVISITN = round(VISITNUM, 0),
-    ABLFL = if_else(AVISIT == "Baseline", "Y", NA_character_)
-    # In actual studies, ABLFL derivation will likely be more nuanced
-    # and leverage derive_var_extreme_flag()
+    BASETYPE = "LAST"
   )
 ```
 
@@ -162,7 +168,8 @@ adoe <- adoe %>%
           PARAM = "Study Eye IOP Pre to Post Dose Diff (mmHg)",
           PARAMN = 9,
           AVAL = AVAL.SIOPPOST - AVAL.SIOPPRE,
-          AVALC = as.character(AVAL)
+          AVALC = as.character(AVAL),
+          BASETYPE = "LAST",
         )
       ),
       # Fellow eye
@@ -176,10 +183,22 @@ adoe <- adoe %>%
           PARAM = "Fellow Eye IOP Pre to Post Dose Diff (mmHg)",
           PARAMN = 10,
           AVAL = AVAL.FIOPPOST - AVAL.FIOPPRE,
-          AVALC = as.character(AVAL)
+          AVALC = as.character(AVAL),
+          BASETYPE = "LAST"
         )
       )
     )
+  ) %>%
+  # Calculate ABLFL
+  restrict_derivation(
+    derivation = derive_var_extreme_flag,
+    args = params(
+      new_var = ABLFL,
+      by_vars = c(get_admiral_option("subject_keys"), exprs(BASETYPE, PARAMCD)),
+      order = exprs(ADT, VISITNUM, OESEQ),
+      mode = "last"
+    ),
+    filter = (!is.na(AVAL) & ADT <= TRTSDT & !is.na(BASETYPE))
   )
 ```
 
@@ -208,6 +227,20 @@ adoe <- adoe %>%
     ),
     filter = !PARAMCD %in% c("SIOPCHG", "FIOPCHG")
   )
+```
+
+## Checking the dataset against ADSL {#adsl}
+
+As the dataset is now nearly complete, this is a good point to check it against ADSL. Tagging it with its name and key variables using `admiral_df()` lets `summary()` also check that there is one record per key, and passing `adsl` shows how many subjects of the safety population have Ophthalmology Exam Analysis data, and whether any subject is missing from ADSL.
+
+```{r eval=TRUE}
+adoe <- admiral_df(
+  adoe,
+  dataset_name = "ADOE",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISIT, ADT, VISITNUM, ATPTN)
+)
+
+summary(adoe, adsl = adsl)
 ```
 
 ## Further Derivations of Standard BDS Variables {#further}

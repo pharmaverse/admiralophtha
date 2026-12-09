@@ -67,5 +67,6 @@ derive_var_studyeye <- function(dataset_adsl, dataset_sc, sctestcd_value = "FOCI
     mode = NULL,
     missing_values = exprs(STUDYEYE = "")
   ) %>%
-    mutate(STUDYEYE = seye_cat(STUDYEYE))
+    mutate(STUDYEYE = seye_cat(STUDYEYE)) %>%
+    admiral_df(metadata_from = dataset_adsl)
 }
