@@ -25,6 +25,7 @@ importFrom(admiraldev,
   deprecate_inform,
   expect_dfs_equal,
   expr_c,
+  remove_tmp_vars,
   vars2chr
 )
 importFrom(dplyr,

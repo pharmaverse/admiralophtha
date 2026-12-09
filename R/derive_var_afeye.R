@@ -102,5 +102,6 @@ derive_var_afeye <- function(dataset, loc_var, lat_var, loc_vals = "EYE") {
         !!tmp_lat %in% lat_vals & !!tmp_loc %in% loc_vals ~ "Fellow Eye",
       TRUE ~ NA_character_
     )) %>%
+    remove_tmp_vars() %>%
     admiral_df(metadata_from = dataset)
 }
