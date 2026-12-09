@@ -76,7 +76,7 @@ Developer Notes
   were updated to ensure they preserve the `admiral_df` class of the
   input dataset.
   ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
-- The set of funtions imported by
+- The set of functions imported by
   [admiralophtha](https://pharmaverse.github.io/admiralophtha/) was
   slimmed down by removing unneeded imports.
   ([\#323](https://github.com/pharmaverse/admiralophtha/issues/323))
