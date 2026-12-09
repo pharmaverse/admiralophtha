@@ -41,7 +41,7 @@ process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.
 <summary>Developer Notes</summary>
 
 - The functions `derive_var_afeye()` and `derive_var_studyeye()` were updated to ensure they preserve the `admiral_df` class of the input dataset. (#316)
-- The set of funtions imported by `{admiralophtha}` was slimmed down by removing unneeded imports. (#323)
+- The set of functions imported by `{admiralophtha}` was slimmed down by removing unneeded imports. (#323)
 - Updated to `{roxygen2}` 8.1.2. (#312)
 
 </details>
