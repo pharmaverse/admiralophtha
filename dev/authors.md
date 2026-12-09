@@ -27,13 +27,13 @@ Source:
 [`DESCRIPTION`](https://github.com/pharmaverse/admiralophtha/blob/main/DESCRIPTION)
 
 Mancini E, Matsunaga Y, Bhagat P (2026). *admiralophtha: ADaM in R Asset
-Library - Ophthalmology*. R package version 1.5.0.9008,
+Library - Ophthalmology*. R package version 1.6.0.9000,
 <https://pharmaverse.github.io/admiralophtha/>.
 
     @Manual{,
       title = {admiralophtha: ADaM in R Asset Library - Ophthalmology},
       author = {Edoardo Mancini and Yuki Matsunaga and Pavankumar Bhagat},
       year = {2026},
-      note = {R package version 1.5.0.9008},
+      note = {R package version 1.6.0.9000},
       url = {https://pharmaverse.github.io/admiralophtha/},
     }

@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <a class="navbar-brand me-2" href="../index.html">admiralophtha</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.5.0.9008</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.6.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,8 +74,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="admiralophtha-development-version">admiralophtha (development version)<a class="anchor" aria-label="anchor" href="#admiralophtha-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.0" id="admiralophtha-160">admiralophtha 1.6.0<a class="anchor" aria-label="anchor" href="#admiralophtha-160"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-development-version">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<h3 id="breaking-changes-1-6-0">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-6-0"></a></h3>
 <ul><li><p><code><a href="../reference/derive_var_afeye.html">derive_var_afeye()</a></code> now compares study eye, laterality, and location values case-insensitively. (<a href="https://github.com/pharmaverse/admiralophtha/issues/322" class="external-link">#322</a>)</p></li>
 <li>
 <p>The following functions are entering the next phase of the <a href="https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation" class="external-link">deprecation process</a>:</p>
@@ -88,24 +91,26 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ul></div>
 <div class="section level3">
-<h3 id="updates-to-templates-development-version">Updates to Templates<a class="anchor" aria-label="anchor" href="#updates-to-templates-development-version"></a></h3>
+<h3 id="updates-to-templates-1-6-0">Updates to Templates<a class="anchor" aria-label="anchor" href="#updates-to-templates-1-6-0"></a></h3>
 <ul><li>Added new template <code>ADGA</code> to enhance <a href="https://pharmaverse.github.io/admiralophtha/">admiralophtha</a> to include geographic atrophy indication. (<a href="https://github.com/pharmaverse/admiralophtha/issues/298" class="external-link">#298</a>)</li>
 <li>Updated typo in the <code>ADVFQ</code> template. (<a href="https://github.com/pharmaverse/admiralophtha/issues/298" class="external-link">#298</a>)</li>
 <li>Replaced <code><a href="https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged.html">derive_vars_merged()</a></code> with <code><a href="https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged_lookup.html">derive_vars_merged_lookup()</a></code> when merging the parameter lookup table onto the ADaM dataset. (<a href="https://github.com/pharmaverse/admiralophtha/issues/311" class="external-link">#311</a>)</li>
 <li>Updated all templates to add a section where the dataset is summarized using the new <code>admiral_df</code> class functionality. (<a href="https://github.com/pharmaverse/admiralophtha/issues/316" class="external-link">#316</a>)</li>
 </ul></div>
 <div class="section level3">
-<h3 id="updates-to-documentation-development-version">Updates to Documentation<a class="anchor" aria-label="anchor" href="#updates-to-documentation-development-version"></a></h3>
+<h3 id="updates-to-documentation-1-6-0">Updates to Documentation<a class="anchor" aria-label="anchor" href="#updates-to-documentation-1-6-0"></a></h3>
 <ul><li>A new vignette “ADGA” was added to enhance <a href="https://pharmaverse.github.io/admiralophtha/">admiralophtha</a> to include the geographic atrophy indication. (<a href="https://github.com/pharmaverse/admiralophtha/issues/313" class="external-link">#313</a>)</li>
 <li>Improved examples for <code>ETDRS</code>/<code>LogMAR</code> conversion functions. (<a href="https://github.com/pharmaverse/admiralophtha/issues/307" class="external-link">#307</a>)</li>
 <li>Updated all vignettes to make use of the new summary method for <code>admiral_df</code> datasets where appropriate. (<a href="https://github.com/pharmaverse/admiralophtha/issues/316" class="external-link">#316</a>)</li>
 </ul></div>
 <div class="section level3">
-<h3 id="various-development-version">Various<a class="anchor" aria-label="anchor" href="#various-development-version"></a></h3>
+<h3 id="various-1-6-0">Various<a class="anchor" aria-label="anchor" href="#various-1-6-0"></a></h3>
 <ul><li>Added Boehringer Ingelheim to the package license. (<a href="https://github.com/pharmaverse/admiralophtha/issues/319" class="external-link">#319</a>)</li>
 </ul><details><summary>
 Developer Notes
 </summary><ul><li>The functions <code><a href="../reference/derive_var_afeye.html">derive_var_afeye()</a></code> and <code><a href="../reference/derive_var_studyeye.html">derive_var_studyeye()</a></code> were updated to ensure they preserve the <code>admiral_df</code> class of the input dataset. (<a href="https://github.com/pharmaverse/admiralophtha/issues/316" class="external-link">#316</a>)</li>
+<li>The set of functions imported by <a href="https://pharmaverse.github.io/admiralophtha/">admiralophtha</a> was slimmed down by removing unneeded imports. (<a href="https://github.com/pharmaverse/admiralophtha/issues/323" class="external-link">#323</a>)</li>
+<li>Updated to <a href="https://roxygen2.r-lib.org/" class="external-link">roxygen2</a> 8.1.2. (<a href="https://github.com/pharmaverse/admiralophtha/issues/312" class="external-link">#312</a>)</li>
 </ul></details></div>
 </div>
     <div class="section level2">

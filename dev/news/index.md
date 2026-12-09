@@ -2,6 +2,8 @@
 
 ## admiralophtha (development version)
 
+## admiralophtha 1.6.0
+
 ### Breaking Changes
 
 - [`derive_var_afeye()`](https://pharmaverse.github.io/admiralophtha/dev/reference/derive_var_afeye.md)
@@ -76,6 +78,12 @@ Developer Notes
   were updated to ensure they preserve the `admiral_df` class of the
   input dataset.
   ([\#316](https://github.com/pharmaverse/admiralophtha/issues/316))
+- The set of functions imported by
+  [admiralophtha](https://pharmaverse.github.io/admiralophtha/) was
+  slimmed down by removing unneeded imports.
+  ([\#323](https://github.com/pharmaverse/admiralophtha/issues/323))
+- Updated to [roxygen2](https://roxygen2.r-lib.org/) 8.1.2.
+  ([\#312](https://github.com/pharmaverse/admiralophtha/issues/312))
 
 ## admiralophtha 1.5.0
 
