@@ -102,6 +102,7 @@ adae1 <- tribble(
 )
 
 derive_var_afeye(adae1, loc_var = AELOC, lat_var = AELAT)
+#> # An admiral dataset
 #> # A tibble: 17 × 6
 #>    STUDYID USUBJID STUDYEYE    AELOC      AELAT       AFEYE     
 #>    <chr>   <chr>   <chr>       <chr>      <chr>       <chr>     
@@ -131,6 +132,7 @@ adae2 <- tribble(
 )
 
 derive_var_afeye(adae2, loc_var = AELOC, lat_var = AELAT, loc_vals = c("EYES", "RETINA"))
+#> # An admiral dataset (class: ADSL (inferred))
 #> # A tibble: 3 × 6
 #>   STUDYID USUBJID STUDYEYE AELOC    AELAT   AFEYE     
 #>   <chr>   <chr>   <chr>    <chr>    <chr>   <chr>     

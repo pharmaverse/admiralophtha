@@ -38,6 +38,7 @@ library(admiralophtha)
 - [Further Derivations of Standard BDS Variables](#further)
 - [Deriving Analysis Value Categories for Snellen Scores](#avalcats)
 - [Deriving Criterion Flags for BCVA Change](#critflags)
+- [Checking the dataset against ADSL](#adsl)
 - [Additional Notes](#notes)
 - [Example Script](#example)
 
@@ -160,7 +161,7 @@ adbcva <- adbcva %>%
 ```
 
 Moving forwards, `PARAM` and `PARAMCD` can be assigned using
-[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_merged_lookup.html)
+[`derive_vars_merged_lookup()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_merged_lookup.html)
 from [admiral](https://pharmaverse.github.io/admiral/) and the lookup
 table `param_lookup` generated above.
 
@@ -179,7 +180,7 @@ adbcva <- adbcva %>%
 
 Often ADBCVA datasets contain derived records for BCVA in LogMAR units.
 This can easily be achieved as follows using
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html).
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html).
 The conversion of units is done using
 [`convert_etdrs_to_logmar()`](https://pharmaverse.github.io/admiralophtha/dev/reference/convert_etdrs_to_logmar.md).
 Two separate calls are required due to the parameters being split by
@@ -227,7 +228,7 @@ adbcva <- adbcva %>%
 ```
 
 Importantly, the above calls to
-[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_param_computed.html)
+[`derive_param_computed()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_param_computed.html)
 list the SDTM variables `VISIT`, `VISITNUM`, `OEDY` and `OEDTC` as
 `by_vars` for the function. This is because they will be necessary to
 derive ADaM variables such as `AVISIT` and `ADY` in successive steps.
@@ -273,7 +274,7 @@ Some ophthalmology studies may desire to subdivide BCVA records
 according to which Snellen category they fall into (eg, 20/320, 20/100,
 20/20 etc). The [admiral](https://pharmaverse.github.io/admiral/)
 AVALCAT derivation function
-[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_cat.html)
+[`derive_vars_cat()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_cat.html)
 can be used to derive `AVALCA1N` and `AVALCAT1` based on `PARAMCD` and
 `condition` in the SBCVA and FBCVA definition expression.
 
@@ -295,7 +296,7 @@ BCVA endpoints such as *Avoiding a loss of x letters* or *Gain of y
 letters* or *Gain of between x and y letters* (relative to baseline or
 other basetypes). The [admiral](https://pharmaverse.github.io/admiral/)
 function
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html)
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html)
 can be used to derive all these criterion pairs by listing the criterion
 number, condition such as:
 
@@ -328,12 +329,12 @@ are:
 
 Then, the following call will implement criterion variable/flag pairs
 for the endpoints above. The base function we are using is
-[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html).
+[`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html).
 We wrap this function inside of
-[`call_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/call_derivation.html)
+[`call_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/call_derivation.html)
 so as to derive all the criterion variable/flag pairs in one call.
 Additionally, we also wrap everything inside of
-[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/restrict_derivation.html)
+[`restrict_derivation()`](https:/pharmaverse.github.io/admiral/cran-release/reference/restrict_derivation.html)
 to ensure the criterion flags are only derived for the right `PARAMCD`
 values (`"SBCVA"` and `"FBCVA"`).
 
@@ -362,6 +363,47 @@ adbcva <- adbcva %>%
 
 The resulting output is shown below (limited to the first patient only):
 
+### Checking the dataset against ADSL
+
+As the dataset is now nearly complete, this is a good point to check it
+against ADSL. Tagging it with its name and key variables using
+[`admiral_df()`](https:/pharmaverse.github.io/admiral/cran-release/reference/admiral_df.html)
+lets [`summary()`](https://rdrr.io/r/base/summary.html) also check that
+there is one record per key, and passing `adsl` shows how many subjects
+of the safety population have BCVA data, and whether any subject is
+missing from ADSL.
+
+``` r
+adbcva <- admiral_df(
+  adbcva,
+  dataset_name = "ADBCVA",
+  dataset_keys = exprs(STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN)
+)
+
+summary(adbcva, adsl = adsl)
+#> ── ADBCVA: BDS summary ─────────────────────────────────────────────────────────
+#> Subjects (USUBJID): 306
+#> Observations: 7672 | Variables: 116
+#> ✔ Structure: one record per STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM,
+#>   ATPTN
+#> 4 numeric parameters (AVAL):
+#>   PARAMCD   records  subjects  visits  missing   min  median   max
+#>   FBCVA        1918       306      10        0     1      50   100
+#>   FBCVALOG     1918       306      10        0  -0.3     0.7  1.68
+#>   SBCVA        1918       306      10        0     1      50   100
+#>   SBCVALOG     1918       306      10        0  -0.3     0.7  1.68
+#> Analysis visits (AVISIT): Screening, Baseline, Week 4, Week 6, Week 10 (T),
+#> Week 8, Week 12, Week 16, Week 20, Week 24
+#> Derived records (DTYPE): DERIVED: 3836
+#> ✔ Checks passed: every parameter has AVAL or AVALC populated; at most one
+#>   baseline record per USUBJID, PARAMCD, BASETYPE
+#> Subjects with records out of ADSL: 306 of 306 (100.0%) | safety population 254
+#> of 254 (100.0%)
+#> Subjects with records per arm (TRT01A): Placebo: 86 of 86 | Screen Failure: 52
+#> of 52 | Xanomeline High Dose: 72 of 72 | Xanomeline Low Dose: 96 of 96
+#> ✔ Checks passed: all subjects with records are in ADSL
+```
+
 ### Additional Notes
 
 - When interpreting endpoints such as *Loss of 5 letters or fewer
@@ -372,7 +414,7 @@ The resulting output is shown below (limited to the first patient only):
   would instead be `-5 <= CHG <= -1`.
 
 - This vignette extensively showcases the use of
-  [`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/derive_vars_crit_flag.html)
+  [`derive_vars_crit_flag()`](https:/pharmaverse.github.io/admiral/cran-release/reference/derive_vars_crit_flag.html)
   to derive criterion variable/flag pairs applied to the variable `CHG`
   with the associated argument `condition` for the criterion. The
   function can also be used to create criterion flag relative to other

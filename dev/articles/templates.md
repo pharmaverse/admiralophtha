@@ -11,7 +11,7 @@ template without visiting the
 repository.
 
 As a reminder, you can create a starter script from a template using
-[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/v1.5.0/cran-release/reference/use_ad_template.html),
+[`admiral::use_ad_template()`](https:/pharmaverse.github.io/admiral/cran-release/reference/use_ad_template.html),
 e.g.,
 
 ``` r
@@ -327,7 +327,21 @@ adbcva_adsl <- adbcva_aseq %>%
 # This process will be based on your metadata, no example given for this reason
 # ...
 
-admiralophtha_adbcva <- adbcva_crtflag
+admiralophtha_adbcva <- adbcva_adsl
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_adbcva <- admiral_df(
+  admiralophtha_adbcva,
+  dataset_name = "ADBCVA",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN
+  )
+)
+
+summary(admiralophtha_adbcva, adsl = adsl)
 
 # Save output ----
 
@@ -595,6 +609,20 @@ adga_adsl <- adga_aseq %>%
 
 admiralophtha_adga <- adga_adsl
 
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_adga <- admiral_df(
+  admiralophtha_adga,
+  dataset_name = "ADGA",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM
+  )
+)
+
+summary(admiralophtha_adga, adsl = adsl)
+
 # Save output ----
 
 dir <- tools::R_user_dir("admiralophtha_templates_data", which = "cache")
@@ -859,6 +887,20 @@ adoe_adsl <- adoe_aseq %>%
 # ...
 
 admiralophtha_adoe <- adoe_adsl
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_adoe <- admiral_df(
+  admiralophtha_adoe,
+  dataset_name = "ADOE",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM, ATPTN
+  )
+)
+
+summary(admiralophtha_adoe, adsl = adsl)
 
 # Save output ----
 
@@ -1347,6 +1389,20 @@ advfq_adsl <- advfq_aseq %>%
 # ...
 
 admiralophtha_advfq <- advfq_adsl
+
+# Check the dataset ----
+# Store the dataset name and key variables, then summarize the dataset. The
+# summary checks that there is one record per key and reports the content of
+# the dataset, comparing its subjects with ADSL
+admiralophtha_advfq <- admiral_df(
+  admiralophtha_advfq,
+  dataset_name = "ADVFQ",
+  dataset_keys = exprs(
+    STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM
+  )
+)
+
+summary(admiralophtha_advfq, adsl = adsl)
 
 # ---- Save output ----
 
