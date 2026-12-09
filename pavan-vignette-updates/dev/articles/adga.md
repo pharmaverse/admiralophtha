@@ -412,7 +412,7 @@ adga <- admiral_df(
 summary(adga, adsl = adsl)
 #> ── ADGA: BDS summary ───────────────────────────────────────────────────────────
 #> Subjects (USUBJID): 306
-#> Observations: 11508 | Variables: 51
+#> Observations: 11508 | Variables: 48
 #> ✔ Structure: one record per STUDYID, USUBJID, PARAMCD, AVISITN, ADT, VISITNUM
 #> 6 numeric parameters (AVAL):
 #>   PARAMCD   records  subjects  visits  missing       min  median    max

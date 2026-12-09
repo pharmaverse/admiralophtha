@@ -290,7 +290,7 @@ adoe <- admiral_df(
 summary(adoe, adsl = adsl)
 #> ── ADOE: BDS summary ───────────────────────────────────────────────────────────
 #> Subjects (USUBJID): 306
-#> Observations: 19136 | Variables: 50
+#> Observations: 19136 | Variables: 47
 #> ✔ Structure: one record per STUDYID, USUBJID, PARAMCD, AVISIT, ADT, VISITNUM,
 #>   ATPTN
 #> 8 numeric parameters (AVAL):
