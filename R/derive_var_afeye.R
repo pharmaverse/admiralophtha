@@ -81,9 +81,9 @@ derive_var_afeye <- function(dataset, loc_var, lat_var, loc_vals = "EYE") {
 
   loc_vals <- toupper(loc_vals)
 
-  tmp_studyeye <- admiraldev::get_new_tmp_var(dataset)
-  tmp_lat <- admiraldev::get_new_tmp_var(dataset)
-  tmp_loc <- admiraldev::get_new_tmp_var(dataset)
+  tmp_studyeye <- get_new_tmp_var(dataset)
+  tmp_lat <- get_new_tmp_var(dataset)
+  tmp_loc <- get_new_tmp_var(dataset)
 
   dataset %>%
     mutate(
