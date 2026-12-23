@@ -1,5 +1,23 @@
 # admiralophtha (development version)
 
+## Breaking Changes
+
+- The following functions are entering the next phase of the [deprecation
+process](https://pharmaverse.github.io/admiraldev/articles/programming_strategy.html#deprecation):
+
+  **Phase 1 (message)**
+
+  **Phase 2 (warning)**
+
+  **Phase 3 (error)**
+
+  **Phase 4 (removed)**
+
+  - `derive_var_bcvacritxfl()` and its internal utility function `derive_var_bcvacritxfl_util()`. Users are invited to use
+  `admiral::derive_vars_crit_flag()` - please see the [criterion flag section of the
+  ADBCVA vignette](https://pharmaverse.github.io/admiralophtha/articles/adbcva.html#critflags)
+  for more details. (#326)
+
 # admiralophtha 1.6.0
 
 ## Breaking Changes
