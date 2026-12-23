@@ -3,7 +3,6 @@
 export(convert_etdrs_to_logmar)
 export(convert_logmar_to_etdrs)
 export(derive_var_afeye)
-export(derive_var_bcvacritxfl)
 export(derive_var_studyeye)
 importFrom(admiral,
   admiral_df,
